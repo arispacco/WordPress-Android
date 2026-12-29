@@ -307,6 +307,9 @@ class StatsListFragment : ViewPagerFragment(R.layout.stats_list_fragment), PullT
     private fun StatsListFragmentBinding.observeUiChanges(activity: FragmentActivity) {
         viewModel.uiModel.observe(viewLifecycleOwner) {
             showUiModel(it)
+            // Date availability is filled in while the cards are built, which finishes after
+            // start() already drew the selector. Refresh so the arrows enable once dates exist.
+            viewModel.refreshDateSelector()
         }
 
         viewModel.navigationTarget.observeEvent(viewLifecycleOwner) { target -> navigator.navigate(activity, target) }

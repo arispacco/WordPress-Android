@@ -151,6 +151,10 @@ abstract class StatsListViewModel(
     }
 
     fun onListSelected() {
+        refreshDateSelector()
+    }
+
+    fun refreshDateSelector() {
         dateSelector?.updateDateSelector()
     }
 

@@ -27,6 +27,14 @@ class StatsDetailFragment : Fragment(R.layout.stats_detail_fragment) {
     private lateinit var viewModel: StatsDetailViewModel
     private lateinit var swipeToRefreshHelper: SwipeToRefreshHelper
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // The nested StatsListFragment starts loading in its own onViewCreated, which runs while
+        // this fragment's view is being created and therefore before our onViewCreated. Seed the
+        // site and post first so that load is not made with a missing post id.
+        initializePostContext(requireActivity())
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -39,7 +47,7 @@ class StatsDetailFragment : Fragment(R.layout.stats_detail_fragment) {
                     it.setDisplayHomeAsUpEnabled(true)
                 }
             }
-            initializeViewModels(nonNullActivity)
+            setupObservers(viewModel)
             initializeViews()
         }
     }
@@ -50,7 +58,7 @@ class StatsDetailFragment : Fragment(R.layout.stats_detail_fragment) {
         }
     }
 
-    private fun initializeViewModels(activity: FragmentActivity) {
+    private fun initializePostContext(activity: FragmentActivity) {
         val siteId = activity.intent?.getIntExtra(WordPress.LOCAL_SITE_ID, 0) ?: 0
         statsSiteProvider.start(siteId)
 
@@ -67,8 +75,6 @@ class StatsDetailFragment : Fragment(R.layout.stats_detail_fragment) {
             checkNotNull(postTitle),
             postUrl
         )
-
-        setupObservers(viewModel)
     }
 
     private fun setupObservers(viewModel: StatsDetailViewModel) {

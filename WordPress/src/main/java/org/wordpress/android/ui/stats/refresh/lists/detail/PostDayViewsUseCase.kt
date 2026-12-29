@@ -81,7 +81,11 @@ class PostDayViewsUseCase
             val availablePeriods = domainModel.dayViews.takeLast(visibleBarCount)
             val availableDates = availablePeriods.map { statsDateFormatter.parseStatsDate(DAYS, it.period) }
 
-            val selectedPeriod = periodFromProvider ?: availableDates.last()
+            // Keep the previously selected day only when this post actually has stats for it.
+            // A leftover date from site Stats (or another post) is otherwise stored as-is, and
+            // SelectedDateProvider.hasData() then fails, which leaves the date arrows disabled.
+            val selectedPeriod = periodFromProvider?.takeIf { availableDates.contains(it) }
+                ?: availableDates.last()
             val index = availableDates.indexOf(selectedPeriod)
 
             selectedDateProvider.selectDate(selectedPeriod, availableDates, DAYS)

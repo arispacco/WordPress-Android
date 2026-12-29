@@ -8,6 +8,15 @@ What belongs here and how to write an entry: [`USER-FACING-CHANGES-DOCUMENTATION
 
 <!-- Add new entries directly below this line. -->
 
+- **Post Stats date arrows work without opening site Stats first**
+  Opening Stats from a post's menu could leave the previous and next date arrows grayed out, so the
+  day could not be changed. Those arrows now become available after the post's daily views load,
+  including when site Stats has not been opened yet in the session.
+  - **Apps:** Both
+  - **Type:** Fixed
+  - **Availability:** Everyone
+  - **Where:** My Site → Posts → a published post's menu → Stats
+
 - **New block editor opens when one of its scripts fails to download**
   The new block editor no longer shows "Failed to load editor" when a single plugin or theme script fails to download, such as `stats.wp.com` being blocked by a Private DNS or ad-blocking setting. It opens without that script, and the next time the editor opens it tries to download the script again.
   - **Apps:** Both
